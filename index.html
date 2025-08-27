@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hackathon Registration Form</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      background: #fff; /* Removed gradient, pure white */
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    /* Logo styles */
+    .logo {
+      width: 80px;
+      margin: 0 auto 20px;
+      fill: #764ba2;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      color: #764ba2;
+      letter-spacing: 0.05em;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #333;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input, textarea {
+      margin-top: 6px;
+      margin-bottom: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1.8px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #764ba2;
+      outline: none;
+      box-shadow: 0 0 8px rgba(118, 75, 162, 0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 0.85rem;
+      margin-top: -6px;
+      margin-bottom: 8px;
+      text-align: left;
+      height: 18px;
+    }
+
+    .radio-group, .checkbox-group {
+      margin-top: 5px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .radio-group label, .checkbox-group label {
+      font-weight: 500;
+      margin-left: 6px;
+      margin-right: 15px;
+      cursor: pointer;
+    }
+
+    button {
+      background-color: #764ba2;
+      color: white;
+      border: none;
+      padding: 14px 0;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    button:hover {
+      background-color: #5a357a;
+    }
+
+    a {
+      color: #764ba2;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Hackathon Logo -->
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="6" y="12" width="52" height="36" rx="4" ry="4" fill="#764ba2" />
+      <rect x="12" y="18" width="40" height="24" fill="white" />
+      <path d="M22 30l4 4-4 4" stroke="#764ba2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M38 30l-4 4 4 4" stroke="#764ba2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="6" y="50" width="52" height="4" rx="1" ry="1" fill="#5a357a"/>
+    </svg>
+
+    <h1>Code. Create. Conquer.</h1>
+    <p class="subtitle">Join the ultimate hackathon challenge & unleash your innovation!</p>
+
+    <h2>Hackathon Registration Form</h2>
+
+    <form id="hackathonForm" novalidate>
+      <!-- form fields same as before -->
+      <label for="fullName">Full Name *</label>
+      <input type="text" id="fullName" name="fullName" placeholder="Your full name" />
+      <span class="error" id="nameError"></span>
+
+      <label for="teamName">Team Name (optional)</label>
+      <input type="text" id="teamName" name="teamName" placeholder="Your team name" />
+      <span class="error" id="teamError"></span>
+
+      <label for="email">Email ID *</label>
+      <input type="email" id="email" name="email" placeholder="you@kpriet.ac.in" />
+      <span class="error" id="emailError"></span>
+
+      <label for="phone">Phone Number *</label>
+      <input type="text" id="phone" name="phone" placeholder="9876543210 or +91-9876543210" />
+      <span class="error" id="phoneError"></span>
+
+      <label for="zip">Zip / PIN Code *</label>
+      <input type="text" id="zip" name="zip" placeholder="6-digit postal code" />
+      <span class="error" id="zipError"></span>
+
+      <label for="dob">Date of Birth *</label>
+      <input type="text" id="dob" name="dob" placeholder="DD-MM-YYYY or YYYY-MM-DD" />
+      <span class="error" id="dobError"></span>
+
+      <label for="projectIdea">Project Idea *</label>
+      <textarea id="projectIdea" name="projectIdea" placeholder="Briefly describe your project idea"></textarea>
+      <span class="error" id="projectError"></span>
+
+      <label for="password">Password *</label>
+      <input type="password" id="password" name="password" placeholder="Create a strong password" />
+      <span class="error" id="passwordError"></span>
+
+      <label for="confirmPassword">Confirm Password *</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" />
+      <span class="error" id="confirmPasswordError"></span>
+
+      <label>Gender *</label>
+      <div class="radio-group">
+        <input type="radio" id="male" name="gender" value="male" />
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="female" />
+        <label for="female">Female</label>
+
+        <input type="radio" id="other" name="gender" value="other" />
+        <label for="other">Other</label>
+      </div>
+      <span class="error" id="genderError"></span>
+
+      <label class="checkbox-group">
+        <input type="checkbox" id="terms" /> I accept the <a href="#">terms and conditions</a> *
+      </label>
+      <span class="error" id="termsError"></span>
+
+      <button type="submit">Register for Hackathon</button>
+    </form>
+  </div>
+
+  <script>
+    // validation script same as before
+    document.getElementById('hackathonForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let valid = true;
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+      // Full Name validation
+      const name = document.getElementById('fullName').value.trim();
+      const nameRegex = /^[A-Za-z ]{4,}$/;
+      if (!nameRegex.test(name)) {
+        document.getElementById('nameError').textContent = "Name must be at least 4 characters and contain only alphabets and spaces.";
+        valid = false;
+      }
+
+      // Team Name (optional)
+      const teamName = document.getElementById('teamName').value.trim();
+      if (teamName.length > 0 && !nameRegex.test(teamName)) {
+        document.getElementById('teamError').textContent = "Team Name can only contain alphabets and spaces, min 4 characters.";
+        valid = false;
+      }
+
+      // Email validation
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@kpriet\.ac\.in$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('emailError').textContent = "Email must be a valid kpriet.ac.in address.";
+        valid = false;
+      }
+
+      // Phone validation
+      const phone = document.getElementById('phone').value.trim();
+      const phoneRegex = /^(\+91[-\s]?)?[6-9]\d{9}$/;
+      if (!phoneRegex.test(phone)) {
+        document.getElementById('phoneError').textContent = "Phone must be valid (e.g., 9876543210 or +91-9876543210).";
+        valid = false;
+      }
+
+      // ZIP validation
+      const zip = document.getElementById('zip').value.trim();
+      if (!/^\d{6}$/.test(zip)) {
+        document.getElementById('zipError').textContent = "ZIP must be exactly 6 digits.";
+        valid = false;
+      }
+
+      // DOB validation
+      const dobInput = document.getElementById('dob').value.trim();
+      const dobRegex = /^(\d{2}-\d{2}-\d{4}|\d{4}-\d{2}-\d{2})$/;
+      if (!dobRegex.test(dobInput)) {
+        document.getElementById('dobError').textContent = "DOB must be in DD-MM-YYYY or YYYY-MM-DD format.";
+        valid = false;
+      } else {
+        let dob;
+        if (dobInput.includes('-') && dobInput.split('-')[0].length === 4) {
+          dob = new Date(dobInput);
+        } else {
+          const parts = dobInput.split("-");
+          dob = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
+        }
+        if (isNaN(dob.getTime())) {
+          document.getElementById('dobError').textContent = "Invalid Date of Birth.";
+          valid = false;
+        } else {
+          const today = new Date();
+          let age = today.getFullYear() - dob.getFullYear();
+          const m = today.getMonth() - dob.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+            age--;
+          }
+          if (age < 18) {
+            document.getElementById('dobError').textContent = "You must be at least 18 years old to participate.";
+            valid = false;
+          }
+        }
+      }
+
+      // Project Idea validation
+      const projectIdea = document.getElementById('projectIdea').value.trim();
+      if (projectIdea.length < 10) {
+        document.getElementById('projectError').textContent = "Please provide a brief project idea (at least 10 characters).";
+        valid = false;
+      }
+
+      // Password validation
+      const password = document.getElementById('password').value;
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      if (!passwordRegex.test(password)) {
+        document.getElementById('passwordError').textContent = "Password must be 8+ characters, with uppercase, lowercase, digit, and special character.";
+        valid = false;
+      }
+
+      // Confirm Password validation
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      if (password !== confirmPassword) {
+        document.getElementById('confirmPasswordError').textContent = "Passwords do not match.";
+        valid = false;
+      }
+
+      // Gender validation
+      const genderSelected = document.querySelector('input[name="gender"]:checked');
+      if (!genderSelected) {
+        document.getElementById('genderError').textContent = "Please select your gender.";
+        valid = false;
+      }
+
+      // Terms checkbox validation
+      const termsChecked = document.getElementById('terms').checked;
+      if (!termsChecked) {
+        document.getElementById('termsError').textContent = "You must accept the terms and conditions.";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Hackathon registration successful! 🎉");
+        // You can submit the form here if connected to backend
+        // this.submit();
+      }
+    });
+  </script>
+
+</body>
+</html>
